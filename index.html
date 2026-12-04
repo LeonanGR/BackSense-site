@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back Sense</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,900&family=Playfair+Display:ital,wght@1,900&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --creme:#FFF6F2;      /* fundo */
+  --ferrugem:#B04A12;   /* engrenagens e fábricas */
+  --marrom:#4A2616;     /* títulos */
+  --ouro:#F2D55C;       /* selo "Presented by" */
+  --ambar:#FDBA5A;      /* engrenagem clara */
+  --f-titulo:'Playfair Display',Georgia,serif;
+  --f-selo:'Fraunces','Cooper Back',Georgia,serif;
+  --f-texto:'Montserrat',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--creme);color:var(--marrom);font-family:var(--f-texto);font-weight:500;line-height:1.6;min-height:100vh;display:flex;flex-direction:column;position:relative;overflow-x:hidden}
+.gear{position:fixed;z-index:0;pointer-events:none}
+.gear svg{width:100%;height:100%;display:block}
+.g1{width:170px;height:170px;top:-50px;left:-50px}
+.g2{width:90px;height:90px;top:30px;left:130px}
+.g3{width:170px;height:170px;top:-50px;right:-50px}
+.g4{width:90px;height:90px;top:90px;right:110px}
+.g5{width:150px;height:150px;bottom:-60px;left:calc(50% - 150px)}
+.g6{width:110px;height:110px;bottom:-40px;left:calc(50% - 20px)}
+@media(prefers-reduced-motion:no-preference){.spin svg{animation:giro 60s linear infinite}.spin.rev svg{animation-direction:reverse}}
+@keyframes giro{to{transform:rotate(360deg)}}
+header,main,footer{position:relative;z-index:1}
+header{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5rem 1.5rem;padding:1.2rem 1rem}
+.logo{font-family:var(--f-titulo);font-style:italic;font-weight:900;font-size:2rem;color:var(--marrom);text-shadow:2px 3px 0 rgba(176,74,18,.35);text-decoration:none}
+nav{display:flex;gap:.4rem;flex-wrap:wrap}
+nav a{font-weight:800;font-size:.95rem;color:var(--marrom);text-decoration:none;padding:.45rem 1rem;border-radius:999px;border:2px solid transparent}
+nav a:hover,nav a.on{border-color:var(--ferrugem);color:var(--ferrugem)}
+nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--ferrugem);outline-offset:2px}
+main{flex:1;width:100%;max-width:880px;margin:0 auto;padding:1rem 1.2rem 6rem}
+.pagina{display:none}.pagina.on{display:block}
+.selo{display:inline-block;font-family:var(--f-selo);font-style:italic;font-weight:900;color:var(--ouro);background:var(--ferrugem);padding:.35rem 1.4rem;border-radius:999px 999px 999px 999px;-webkit-text-stroke:1px var(--marrom);paint-order:stroke fill;font-size:1.15rem;letter-spacing:.02em;margin-bottom:1rem}
+.hero{text-align:center;padding:2.5rem 0 1rem}
+h1{font-family:var(--f-titulo);font-style:italic;font-weight:900;font-size:clamp(3.2rem,12vw,6.5rem);line-height:1;color:var(--marrom);text-shadow:4px 6px 0 rgba(176,74,18,.35)}
+.sub{font-weight:800;font-size:1rem;margin-top:.8rem}
+.sem{font-weight:800;margin-top:.2rem}
+h2{font-family:var(--f-titulo);font-style:italic;font-weight:900;font-size:2.2rem;margin:1rem 0 .8rem;text-shadow:2px 3px 0 rgba(176,74,18,.3)}
+p{max-width:62ch;margin-bottom:1rem}
+.btn{font-family:var(--f-texto);font-weight:800;font-size:1rem;background:var(--ferrugem);color:var(--creme);border:2px solid var(--marrom);border-radius:12px;padding:.7rem 1.6rem;cursor:pointer;box-shadow:3px 4px 0 var(--marrom);text-decoration:none;display:inline-block}
+.btn:active{transform:translate(2px,3px);box-shadow:1px 1px 0 var(--marrom)}
+.btn.claro{background:var(--ouro);color:var(--marrom)}
+.painel{background:#fff;border:2px solid var(--marrom);border-radius:16px;box-shadow:5px 6px 0 var(--ferrugem);padding:1.6rem}
+.fabrica{position:fixed;bottom:0;z-index:0;width:min(22vw,230px);height:220px;pointer-events:none;opacity:.95}
+.fabrica.e{left:0}.fabrica.d{right:0;transform:scaleX(-1)}
+footer{text-align:center;font-weight:700;font-size:.85rem;padding:1rem}
+.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.2rem 0 2rem}
+.card{background:#fff8ed;border:1.5px solid rgba(176,74,18,.4);border-left:6px solid var(--ferrugem);border-radius:12px;padding:1rem 1.1rem;box-shadow:2px 3px 0 rgba(74,38,22,.12)}
+.card h3{font-family:var(--f-titulo);font-size:1.15rem;margin-bottom:.45rem;color:var(--marrom)}
+.card p{margin:0;font-size:.94rem}
+.chamada{background:var(--marrom);color:var(--creme);padding:1.2rem 1.4rem;border-radius:14px;margin:1.3rem 0}
+.chamada p{margin:0}
+.etapas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;margin:1.2rem 0}
+.etapa{background:#fff;border:1.5px solid rgba(176,74,18,.45);border-radius:12px;padding:.9rem;text-align:center}
+.etapa strong{display:block;color:var(--ferrugem);font-size:1rem;margin-bottom:.35rem}
+.etapa span{font-size:.85rem}
+.destaque{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:900;color:var(--ferrugem);line-height:1.1}
+.lista{padding-left:1.2rem;margin:.5rem 0 1rem}
+.lista li{margin:.35rem 0}
+@media(max-width:700px){.grade{grid-template-columns:1fr}.etapas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.fabrica,.g2,.g4{display:none}.g1,.g3{width:110px;height:110px}}
+
+.galeria{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin:1.2rem 0 2rem}
+.foto-card{overflow:hidden;background:#fff;border:1.5px solid rgba(176,74,18,.4);border-radius:14px;box-shadow:3px 4px 0 rgba(74,38,22,.12)}
+.foto-card img{display:block;width:100%;height:260px;object-fit:contain;object-position:center;background:#f7f1ed;padding:8px}
+.foto-card figcaption{padding:1rem 1.1rem}
+.foto-card h3{font-family:var(--f-titulo);font-size:1.15rem;color:var(--marrom);margin-bottom:.35rem}
+.foto-card p{font-size:.9rem;margin:0}
+@media(max-width:700px){.galeria{grid-template-columns:1fr}.foto-card img{height:280px}}
+
+</style>
+</head>
+<body>
+<!-- engrenagens (geradas por script) -->
+<div class="gear g1 spin"></div><div class="gear g2 spin rev"></div>
+<div class="gear g3 spin rev"></div><div class="gear g4 spin"></div>
+<div class="gear g5 spin" data-cor="ambar"></div><div class="gear g6 spin rev" data-cor="ambar"></div>
+<svg class="fabrica e" viewBox="0 0 230 220" aria-hidden="true"><g fill="#B04A12"><rect x="0" y="120" width="120" height="100"/><rect x="20" y="90" width="50" height="40"/><rect x="130" y="30" width="12" height="190"/><rect x="160" y="70" width="12" height="150"/><rect x="100" y="150" width="130" height="70"/></g><g fill="none" stroke="#FFF6F2" stroke-width="3"><path d="M10 150h100M10 180h100M110 170h110"/></g><g fill="#B04A12"><circle cx="136" cy="22" r="14"/><circle cx="154" cy="10" r="10"/><circle cx="166" cy="60" r="12"/></g></svg>
+<svg class="fabrica d" viewBox="0 0 230 220" aria-hidden="true"><g fill="#B04A12"><rect x="0" y="120" width="120" height="100"/><rect x="20" y="90" width="50" height="40"/><rect x="130" y="30" width="12" height="190"/><rect x="160" y="70" width="12" height="150"/><rect x="100" y="150" width="130" height="70"/></g><g fill="none" stroke="#FFF6F2" stroke-width="3"><path d="M10 150h100M10 180h100M110 170h110"/></g><g fill="#B04A12"><circle cx="136" cy="22" r="14"/><circle cx="154" cy="10" r="10"/><circle cx="166" cy="60" r="12"/></g></svg>
+
+<header>
+  <a class="logo" href="#home">Back Sense</a>
+  <nav id="menu">
+    <a href="#home">Home</a>
+    <a href="#marca">O projeto</a>
+    <a href="#solucao">A solução</a>
+    <a href="#funcionamento">Como funciona</a>
+    <a href="#aplicacoes">Aplicações</a>
+    <a href="#equipe">Equipe</a>
+    <a href="#galeria">Galeria de fotos</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="pagina">
+    <div class="hero">
+      <span class="selo">Presented by: Z Enginneer’s</span>
+      <h1>Back Sense</h1>
+      <p class="sub" style="margin-inline:auto">Projeto: Simulação com modelagem, operação e gestão II – Práticas de extensão</p>
+      <p class="sem" style="margin-inline:auto">6º Semestre</p>
+      <p style="margin:1.1rem auto 0">Inteligência acústica para localizar, monitorar e compreender fontes de ruído.</p>
+      <p style="margin:1.6rem auto 0;display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap">
+        <a class="btn claro" href="#solucao">Conheça a solução</a>
+        <a class="btn" href="#funcionamento">Como funciona</a>
+      </p>
+    </div>
+  </section>
+
+  <section id="marca" class="pagina">
+    <h2>O projeto</h2>
+    <p><strong>Back Sense</strong> é o projeto da equipe <strong>Z Enginneer’s</strong>, desenvolvido no 6º semestre dentro da disciplina Simulação com Modelagem, Operação e Gestão II – Práticas de Extensão.</p>
+    <div class="chamada">
+      <p><strong>Nosso propósito</strong><br>Transformar o som em informação útil: identificar a intensidade do ruído, estimar sua direção e registrar eventos para apoiar decisões de segurança e manutenção.</p>
+    </div>
+    <h2>O desafio</h2>
+    <p>Medições pontuais com decibelímetros mostram o nível de ruído em um local e em um instante, mas podem não revelar a origem do som nem manter um histórico contínuo. Em ambientes industriais, máquinas, variações de carga e reverberação tornam essa análise ainda mais complexa.</p>
+    <h2>O que propomos</h2>
+    <p>Uma plataforma de inteligência acústica que reúne nós com microfones, processamento de áudio, comunicação em rede e interfaces Web e Android. O sistema combina monitoramento contínuo, localização espacial e registro de evidências.</p>
+  </section>
+
+  <section id="solucao" class="pagina">
+    <h2>A solução Back Sense</h2>
+    <p>O Back Sense v2.0 integra hardware embarcado e processamento de sinais para monitorar ambientes e estimar de onde vêm os sons.</p>
+    <div class="grade">
+      <article class="card"><h3>Monitoramento contínuo</h3><p>Captura de áudio em 32 kHz e cálculo do nível equivalente de ruído (Leq), com histórico armazenado em SQLite.</p></article>
+      <article class="card"><h3>Localização acústica</h3><p>Estimativa da direção e triangulação de fontes sonoras em planta 2D/3D, utilizando múltiplos nós acústicos.</p></article>
+      <article class="card"><h3>Tratamento do áudio</h3><p>Filtros digitais, beamforming e dereverberação WPE ajudam a reduzir ruídos indesejados e destacar a fonte de interesse.</p></article>
+      <article class="card"><h3>Alertas e evidências</h3><p>Alertas configurados para níveis de 82 dB e 85 dB, além de gravação automática de eventos em arquivos WAV.</p></article>
+      <article class="card"><h3>Rede resiliente</h3><p>Comunicação UDP com mecanismos de recuperação de pacotes, além de integração P2P e MQTT 3.1.1.</p></article>
+      <article class="card"><h3>Acesso multiplataforma</h3><p>Painel Web e aplicativo Android para acompanhar informações, histórico, alertas e controles dos nós.</p></article>
+    </div>
+    <p><strong>Hardware:</strong> cada nó acústico utiliza uma placa ESP32-S3 e um arranjo triangular de três microfones digitais INMP441.</p>
+  </section>
+
+  <section id="funcionamento" class="pagina">
+    <h2>Como funciona</h2>
+    <p>Os nós capturam o som e enviam os dados para processamento. O servidor reúne as informações, estima a localização da fonte e disponibiliza os resultados nas interfaces.</p>
+    <div class="etapas">
+      <div class="etapa"><strong>01 · Captura</strong><span>Três microfones INMP441 registram o áudio.</span></div>
+      <div class="etapa"><strong>02 · Transmissão</strong><span>Os dados seguem pela rede com mecanismos de recuperação.</span></div>
+      <div class="etapa"><strong>03 · Análise</strong><span>O servidor processa o áudio e estima a posição da fonte.</span></div>
+      <div class="etapa"><strong>04 · Visualização</strong><span>O painel Web e o app exibem mapas, níveis e alertas.</span></div>
+    </div>
+    <h2>O que o usuário pode acompanhar</h2>
+    <ul class="lista">
+      <li>Radar polar e estimativa da direção da fonte sonora;</li>
+      <li>Planta baixa 2D/3D e mapa de calor acústico;</li>
+      <li>Espectrograma, nível de ruído e histórico Leq;</li>
+      <li>Alertas em tempo real e gravações de eventos;</li>
+      <li>Status e controle remoto dos nós acústicos.</li>
+    </ul>
+    <div class="chamada"><p><strong>Da medição à decisão:</strong> o objetivo é oferecer contexto espacial e histórico, em vez de apresentar apenas um número isolado de decibéis.</p></div>
+  </section>
+
+  <section id="aplicacoes" class="pagina">
+    <h2>Onde pode ser aplicado</h2>
+    <p>A plataforma foi concebida para diferentes cenários que se beneficiam da análise da intensidade, direção e evolução dos sons.</p>
+    <div class="grade">
+      <article class="card"><h3>Segurança do trabalho</h3><p>Monitoramento de exposição ocupacional ao ruído em áreas industriais, apoiando a identificação de zonas críticas e a análise conforme referências como a NR-15.</p></article>
+      <article class="card"><h3>Manutenção preditiva</h3><p>Identificação da posição de máquinas com ruídos anormais, impactos, chiados ou possíveis vazamentos.</p></article>
+      <article class="card"><h3>Segurança patrimonial</h3><p>Detecção direcional de eventos sonoros, como quebra de vidro ou movimentações em perímetros monitorados.</p></article>
+      <article class="card"><h3>Cidades inteligentes</h3><p>Monitoramento de poluição sonora em avenidas, obras e áreas que exigem controle de ruído.</p></article>
+      <article class="card"><h3>Meio ambiente e fauna</h3><p>Registro e análise de vocalizações de animais, além da detecção de sons associados a atividades em áreas naturais.</p></article>
+      <article class="card"><h3>Infraestrutura e pesquisa</h3><p>Análise de ruídos em subestações, datacenters, auditórios, estúdios e ambientes de ensino.</p></article>
+    </div>
+    <p><em>As aplicações representam cenários de uso previstos para a plataforma; a adequação depende de instalação, calibração e validação em cada ambiente.</em></p>
+  </section>
+
+  <section id="equipe" class="pagina">
+    <h2>Equipe do projeto</h2>
+    <p>O Back Sense é resultado do trabalho integrado de desenvolvimento, eletrônica, documentação e design.</p>
+    <div class="grade">
+      <article class="card"><h3>Luan Pinheiro · Líder</h3><p>Documentação técnica, matriz de calibração acústica, gestão de entregas e apresentações.</p></article>
+      <article class="card"><h3>João · Eletrotécnico</h3><p>Hardware embarcado, protocolos de rede, arquitetura de software, servidor em tempo real e painel Web.</p></article>
+      <article class="card"><h3>Leonan Gonçalves e Deborah Silva · Desenvolvedores</h3><p>Aplicativo Android (Kotlin/Compose) e site de apresentação do projeto.</p></article>
+      <article class="card"><h3>Matheus Patrício e Giulia Serafim · Designers</h3><p>Design de interface (UI/UX), identidade visual e modelagem/impressão 3D do gabinete estrutural.</p></article>
+    </div>
+    <div class="chamada"><p><strong>Z Enginneer’s</strong><br>Projeto Integrador · Back Sense v2.0 · 6º Semestre</p></div>
+  </section>
+
+
+  <section id="galeria" class="pagina">
+    <h2>Galeria de fotos</h2>
+    <p>Um registro visual do desenvolvimento do Back Sense: do planejamento eletrônico à fabricação das placas, montagem dos componentes e interface do aplicativo.</p>
+    <div class="galeria">
+      <figure class="foto-card">
+        <img src="assets/galeria/foto-01.jpg" alt="Modelo 3D da engrenagem" loading="lazy">
+        <figcaption><h3>Modelo 3D da engrenagem</h3><p>Representação tridimensional de um componente desenvolvido para o projeto.</p></figcaption>
+      </figure>
+      <figure class="foto-card">
+        <img src="assets/galeria/foto-02.jpg" alt="Preparação da placa" loading="lazy">
+        <figcaption><h3>Preparação da placa</h3><p>Etapa de preparação e tratamento da placa durante a fabricação.</p></figcaption>
+      </figure>
+      <figure class="foto-card">
+        <img src="assets/galeria/foto-03.jpg" alt="Esquemático eletrônico" loading="lazy">
+        <figcaption><h3>Esquemático eletrônico</h3><p>Diagrama do circuito com o ESP32-S3, os três microfones INMP441 e o módulo de comunicação.</p></figcaption>
+      </figure>
+      <figure class="foto-card">
+        <img src="assets/galeria/foto-04.jpg" alt="Soldagem e montagem" loading="lazy">
+        <figcaption><h3>Soldagem e montagem</h3><p>Trabalho manual de montagem e preparação da placa eletrônica.</p></figcaption>
+      </figure>
+      <figure class="foto-card">
+        <img src="assets/galeria/foto-05.jpg" alt="Gravação a laser" loading="lazy">
+        <figcaption><h3>Gravação a laser</h3><p>Utilização do laser para transferir o desenho das trilhas para a placa.</p></figcaption>
+      </figure>
+      <figure class="foto-card">
+        <img src="assets/galeria/foto-06.jpg" alt="Limpeza da placa" loading="lazy">
+        <figcaption><h3>Limpeza da placa</h3><p>Remoção de resíduos durante o processo de fabricação da placa.</p></figcaption>
+      </figure>
+      <figure class="foto-card">
+        <img src="assets/galeria/foto-07.jpg" alt="Placa após a corrosão" loading="lazy">
+        <figcaption><h3>Placa após a corrosão</h3><p>Resultado das trilhas de cobre após o processo de corrosão.</p></figcaption>
+      </figure>
+      <figure class="foto-card">
+        <img src="assets/galeria/foto-08.jpg" alt="Placa com trilhas definidas" loading="lazy">
+        <figcaption><h3>Placa com trilhas definidas</h3><p>Detalhe das trilhas e dos pontos de conexão da placa produzida.</p></figcaption>
+      </figure>
+      <figure class="foto-card">
+        <img src="assets/galeria/foto-09.jpg" alt="Pintura de proteção" loading="lazy">
+        <figcaption><h3>Pintura de proteção</h3><p>Aplicação de acabamento sobre a superfície da placa.</p></figcaption>
+      </figure>
+      <figure class="foto-card">
+        <img src="assets/galeria/foto-10.jpg" alt="Montagem dos componentes" loading="lazy">
+        <figcaption><h3>Montagem dos componentes</h3><p>Placas e componentes utilizados na construção do protótipo.</p></figcaption>
+      </figure>
+      <figure class="foto-card">
+        <img src="assets/galeria/foto-11.jpg" alt="Marcação a laser" loading="lazy">
+        <figcaption><h3>Marcação a laser</h3><p>Posicionamento e marcação da placa durante o processo de fabricação.</p></figcaption>
+      </figure>
+      <figure class="foto-card">
+        <img src="assets/galeria/foto-12.png" alt="Interface do aplicativo" loading="lazy">
+        <figcaption><h3>Interface do aplicativo</h3><p>Tela do aplicativo Back Sense com nível sonoro, status de conexão e gráfico em tempo real.</p></figcaption>
+      </figure>
+      <figure class="foto-card">
+        <img src="assets/galeria/foto-13.jpg" alt="Layout da placa" loading="lazy">
+        <figcaption><h3>Layout da placa</h3><p>Visualização do desenho das trilhas e das conexões da placa.</p></figcaption>
+      </figure>
+    </div>
+
+  <div class="chamada">
+    <p>
+      <strong>Da ideia à prática:</strong><br>
+      Cada imagem representa uma etapa do trabalho colaborativo
+      da equipe para transformar o projeto em uma solução funcional.
+    </p>
+  </div>
+</section>
+
+
+
+</main>
+<footer>Back Sense v2.0 · Z Enginneer’s · Projeto Integrador · 6º Semestre</footer>
+
+<script>
+// ---- Engrenagens ----
+function engrenagem(cor){
+  const dentes=10,R=50,r=40,furo=24;let d='';
+  for(let i=0;i<dentes;i++){
+    const a=i/dentes*2*Math.PI,w=Math.PI/dentes;
+    const p=[[r,a-w*.9],[R,a-w*.55],[R,a+w*.55],[r,a+w*.9]].map(([k,t])=>(50+k*Math.cos(t)).toFixed(1)+' '+(50+k*Math.sin(t)).toFixed(1));
+    d+=(i?'L':'M')+p.join('L');
+  }
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" fill="${cor}" d="${d}ZM${50+furo} 50A${furo} ${furo} 0 1 0 ${50-furo} 50A${furo} ${furo} 0 1 0 ${50+furo} 50Z"/></svg>`;
+}
+document.querySelectorAll('.gear').forEach(g=>g.innerHTML=engrenagem(g.dataset.cor==='ambar'?'#FDBA5A':'#B04A12'));
+
+// ---- Navegação por páginas ----
+const paginas=['home','marca','solucao','funcionamento','aplicacoes','equipe','galeria'];
+function ir(){
+  let h=location.hash.slice(1);if(!paginas.includes(h))h='home';
+  paginas.forEach(p=>document.getElementById(p).classList.toggle('on',p===h));
+  document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+  scrollTo(0,0);
+}
+addEventListener('hashchange',ir);
+ir();
+</script>
+</body>
+</html>
